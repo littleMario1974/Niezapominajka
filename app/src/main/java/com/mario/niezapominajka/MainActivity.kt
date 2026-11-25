@@ -1159,105 +1159,105 @@ fun AddReminderScreen(
 
             Spacer(modifier = Modifier.height(20.dp))
 
-            Button(
-                onClick = { showDatePicker = true },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(52.dp),
-                shape = MaterialTheme.shapes.large
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.extraLarge,
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surface
+                )
             ) {
-                Text(
-                    text = if (selectedDate == null) {
-                        "Wybierz datę"
-                    } else {
-                        "Data: ${dateFormat.format(Date(selectedDate!!))}"
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Text("Termin przypomnienia", style = MaterialTheme.typography.titleMedium)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        OutlinedButton(
+                            onClick = { showDatePicker = true },
+                            modifier = Modifier.weight(1f).heightIn(min = 64.dp),
+                            shape = MaterialTheme.shapes.large
+                        ) {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text("DATA", style = MaterialTheme.typography.labelSmall)
+                                Text(
+                                    selectedDate?.let { dateFormat.format(Date(it)) } ?: "Wybierz",
+                                    style = MaterialTheme.typography.titleMedium
+                                )
+                            }
+                        }
+                        OutlinedButton(
+                            onClick = { showTimePicker = true },
+                            modifier = Modifier.weight(1f).heightIn(min = 64.dp),
+                            shape = MaterialTheme.shapes.large
+                        ) {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text("GODZINA", style = MaterialTheme.typography.labelSmall)
+                                Text(
+                                    String.format(Locale.getDefault(), "%02d:%02d", selectedHour, selectedMinute),
+                                    style = MaterialTheme.typography.titleMedium
+                                )
+                            }
+                        }
                     }
-                )
+                }
             }
-
-            Spacer(modifier = Modifier.height(12.dp))
-
-            Button(
-                onClick = { showTimePicker = true },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(52.dp),
-                shape = MaterialTheme.shapes.large
-            ) {
-                Text(
-                    text = String.format(
-                        Locale.getDefault(),
-                        "Godzina: %02d:%02d",
-                        selectedHour,
-                        selectedMinute
-                    )
-                )
-            }
-
-            Text(
-                text = "Powtarzanie",
-                style = MaterialTheme.typography.titleMedium
-            )
-
-            Spacer(modifier = Modifier.height(8.dp))
 
             var repeatMenuExpanded by remember {
                 mutableStateOf(false)
             }
 
-            Box(modifier = Modifier.fillMaxWidth()) {
-                OutlinedButton(
-                    onClick = { repeatMenuExpanded = true },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(52.dp),
-                    shape = MaterialTheme.shapes.large
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.extraLarge,
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surface
+                )
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    Text(
-                        when (repeatType) {
-                            "DAILY" -> "Codziennie"
-                            "WEEKLY" -> "Co tydzień"
-                            "MONTHLY" -> "Co miesiąc"
-                            else -> "Nie powtarzaj"
+                    Text("Powtarzanie", style = MaterialTheme.typography.titleMedium)
+                    Box(modifier = Modifier.fillMaxWidth()) {
+                        OutlinedButton(
+                            onClick = { repeatMenuExpanded = true },
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                            shape = MaterialTheme.shapes.large
+                        ) {
+                            Text(
+                                when (repeatType) {
+                                    "DAILY" -> "✓ Codziennie"
+                                    "WEEKLY" -> "✓ Co tydzień"
+                                    "MONTHLY" -> "✓ Co miesiąc"
+                                    else -> "✓ Nie powtarzaj"
+                                }
+                            )
                         }
-                    )
-                }
-
-                DropdownMenu(
-                    expanded = repeatMenuExpanded,
-                    onDismissRequest = { repeatMenuExpanded = false }
-                ) {
-                    DropdownMenuItem(
-                        text = { Text("Nie powtarzaj") },
-                        onClick = {
-                            repeatType = "NONE"
-                            repeatMenuExpanded = false
+                        DropdownMenu(
+                            expanded = repeatMenuExpanded,
+                            onDismissRequest = { repeatMenuExpanded = false }
+                        ) {
+                            DropdownMenuItem(text = { Text("Nie powtarzaj") }, onClick = {
+                                repeatType = "NONE"
+                                repeatMenuExpanded = false
+                            })
+                            DropdownMenuItem(text = { Text("Codziennie") }, onClick = {
+                                repeatType = "DAILY"
+                                repeatMenuExpanded = false
+                            })
+                            DropdownMenuItem(text = { Text("Co tydzień") }, onClick = {
+                                repeatType = "WEEKLY"
+                                repeatMenuExpanded = false
+                            })
+                            DropdownMenuItem(text = { Text("Co miesiąc") }, onClick = {
+                                repeatType = "MONTHLY"
+                                repeatMenuExpanded = false
+                            })
                         }
-                    )
-
-                    DropdownMenuItem(
-                        text = { Text("Codziennie") },
-                        onClick = {
-                            repeatType = "DAILY"
-                            repeatMenuExpanded = false
-                        }
-                    )
-
-                    DropdownMenuItem(
-                        text = { Text("Co tydzień") },
-                        onClick = {
-                            repeatType = "WEEKLY"
-                            repeatMenuExpanded = false
-                        }
-                    )
-
-                    DropdownMenuItem(
-                        text = { Text("Co miesiąc") },
-                        onClick = {
-                            repeatType = "MONTHLY"
-                            repeatMenuExpanded = false
-                        }
-                    )
+                    }
                 }
             }
 
@@ -1379,183 +1379,240 @@ fun AddReminderScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            if (soundEnabled) {
-                Button(
-                    onClick = {
-                        audioPickerLauncher.launch(arrayOf("audio/*"))
-                    },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(52.dp),
-                    shape = MaterialTheme.shapes.large
-                ) {
-                    Text("📁 Wybierz plik audio")
-                }
+            Button(
+                onClick = {
+                    audioPickerLauncher.launch(arrayOf("audio/*"))
+                },
+                enabled = soundEnabled,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(52.dp),
+                shape = MaterialTheme.shapes.large,
+                colors = ButtonDefaults.buttonColors(
+                    disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                    disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            ) {
+                Text("📁 Wybierz plik audio")
             }
 
-            if (soundEnabled || speakText) {
-                Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(8.dp))
 
-                Button(
-                    onClick = {
+            Button(
+                onClick = {
+                    if (speakText) {
+                        if (!ttsReady) {
+                            android.widget.Toast.makeText(
+                                context,
+                                "Syntezator mowy jeszcze się uruchamia.",
+                                android.widget.Toast.LENGTH_SHORT
+                            ).show()
+                        } else if (textToSpeech.isSpeaking || isSpeakingPreview) {
+                            textToSpeech.stop()
+                            isSpeakingPreview = false
+                        } else {
+                            val result = textToSpeech.setLanguage(
+                                Locale.forLanguageTag("pl-PL")
+                            )
 
+                            if (
+                                result != android.speech.tts.TextToSpeech.LANG_MISSING_DATA &&
+                                result != android.speech.tts.TextToSpeech.LANG_NOT_SUPPORTED
+                            ) {
+                                textToSpeech.setOnUtteranceProgressListener(
+                                    object : android.speech.tts.UtteranceProgressListener() {
+                                        override fun onStart(utteranceId: String?) {
+                                            isSpeakingPreview = true
+                                        }
 
-                        if (speakText) {
-                            if (!ttsReady) {
-                                android.widget.Toast.makeText(
-                                    context,
-                                    "Syntezator mowy jeszcze się uruchamia.",
-                                    android.widget.Toast.LENGTH_SHORT
-                                ).show()
-                            } else if (textToSpeech.isSpeaking || isSpeakingPreview) {
-                                textToSpeech.stop()
-                                isSpeakingPreview = false
-                            } else {
-                                val result = textToSpeech.setLanguage(
-                                    Locale.forLanguageTag("pl-PL")
+                                        override fun onDone(utteranceId: String?) {
+                                            isSpeakingPreview = false
+                                        }
+
+                                        override fun onError(utteranceId: String?) {
+                                            isSpeakingPreview = false
+                                        }
+                                    }
                                 )
 
-                                if (
-                                    result != android.speech.tts.TextToSpeech.LANG_MISSING_DATA &&
-                                    result != android.speech.tts.TextToSpeech.LANG_NOT_SUPPORTED
-                                ) {
-                                    textToSpeech.setOnUtteranceProgressListener(
-                                        object : android.speech.tts.UtteranceProgressListener() {
-                                            override fun onStart(utteranceId: String?) {
-                                                isSpeakingPreview = true
-                                            }
+                                val resultSpeak = textToSpeech.speak(
+                                    reminderText,
+                                    android.speech.tts.TextToSpeech.QUEUE_FLUSH,
+                                    null,
+                                    "reminder_preview"
+                                )
 
-                                            override fun onDone(utteranceId: String?) {
-                                                isSpeakingPreview = false
-                                            }
-
-                                            override fun onError(utteranceId: String?) {
-                                                isSpeakingPreview = false
-                                            }
-                                        }
-                                    )
-
-                                    val resultSpeak = textToSpeech.speak(
-                                        reminderText,
-                                        android.speech.tts.TextToSpeech.QUEUE_FLUSH,
-                                        null,
-                                        "reminder_preview"
-                                    )
-
-                                    if (resultSpeak == android.speech.tts.TextToSpeech.ERROR) {
-                                        isSpeakingPreview = false
-                                    }
+                                if (resultSpeak == android.speech.tts.TextToSpeech.ERROR) {
+                                    isSpeakingPreview = false
                                 }
                             }
-                        } else if (selectedAudioUri != null) {
+                        }
+                    } else if (selectedAudioUri != null) {
+                        if (mediaPlayer?.isPlaying == true) {
+                            mediaPlayer?.stop()
+                            mediaPlayer?.release()
+                            mediaPlayer = null
+                        } else {
+                            try {
+                                defaultAlarmPlayer?.release()
+                                defaultAlarmPlayer = null
+                                mediaPlayer?.release()
 
-
-                            if (mediaPlayer?.isPlaying == true) {
-                                mediaPlayer?.stop()
+                                mediaPlayer = MediaPlayer().apply {
+                                    setDataSource(context, selectedAudioUri!!)
+                                    setOnCompletionListener {
+                                        release()
+                                        mediaPlayer = null
+                                    }
+                                    prepare()
+                                    start()
+                                }
+                            } catch (_: Exception) {
                                 mediaPlayer?.release()
                                 mediaPlayer = null
-                            } else {
-                                try {
-                                    defaultAlarmPlayer?.release()
-                                    defaultAlarmPlayer = null
-                                    mediaPlayer?.release()
+                            }
+                        }
+                    } else {
+                        if (defaultAlarmPlayer != null) {
+                            try {
+                                defaultAlarmPlayer?.stop()
+                            } catch (_: Exception) {
+                            }
+                            defaultAlarmPlayer?.release()
+                            defaultAlarmPlayer = null
+                        } else {
+                            try {
+                                mediaPlayer?.release()
+                                mediaPlayer = null
 
-                                    mediaPlayer = MediaPlayer().apply {
-                                        setDataSource(context, selectedAudioUri!!)
+                                val alarmUri =
+                                    android.media.RingtoneManager.getDefaultUri(
+                                        android.media.RingtoneManager.TYPE_ALARM
+                                    ) ?: android.media.RingtoneManager.getDefaultUri(
+                                        android.media.RingtoneManager.TYPE_NOTIFICATION
+                                    )
+
+                                if (alarmUri != null) {
+                                    defaultAlarmPlayer = MediaPlayer().apply {
+                                        setDataSource(context, alarmUri)
                                         setOnCompletionListener {
                                             release()
-                                            mediaPlayer = null
+                                            defaultAlarmPlayer = null
                                         }
                                         prepare()
                                         start()
                                     }
-                                } catch (_: Exception) {
-                                    mediaPlayer?.release()
-                                    mediaPlayer = null
                                 }
-                            }
-                        } else {
-                            if (defaultAlarmPlayer != null) {
-                                try {
-                                    defaultAlarmPlayer?.stop()
-                                } catch (_: Exception) {
-                                }
+                            } catch (_: Exception) {
                                 defaultAlarmPlayer?.release()
                                 defaultAlarmPlayer = null
-                            } else {
-                                try {
-                                    mediaPlayer?.release()
-                                    mediaPlayer = null
-
-                                    val alarmUri =
-                                        android.media.RingtoneManager.getDefaultUri(
-                                            android.media.RingtoneManager.TYPE_ALARM
-                                        ) ?: android.media.RingtoneManager.getDefaultUri(
-                                            android.media.RingtoneManager.TYPE_NOTIFICATION
-                                        )
-
-                                    if (alarmUri != null) {
-                                        defaultAlarmPlayer = MediaPlayer().apply {
-                                            setDataSource(context, alarmUri)
-                                            setOnCompletionListener {
-                                                release()
-                                                defaultAlarmPlayer = null
-                                            }
-                                            prepare()
-                                            start()
-                                        }
-                                    }
-                                } catch (_: Exception) {
-                                    defaultAlarmPlayer?.release()
-                                    defaultAlarmPlayer = null
-                                }
                             }
                         }
-                    },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(52.dp),
-                    shape = MaterialTheme.shapes.large
-                ) {
-                    Text(
-                        when {
-                            speakText && isSpeakingPreview ->
-                                "⏹ Zatrzymaj odsłuch"
+                    }
+                },
+                enabled = soundEnabled,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(52.dp),
+                shape = MaterialTheme.shapes.large,
+                colors = ButtonDefaults.buttonColors(
+                    disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                    disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            ) {
+                Text(
+                    when {
+                        speakText && isSpeakingPreview ->
+                            "⏹ Zatrzymaj odsłuch"
 
-                            speakText ->
-                                "▶ Odsłuchaj odczyt"
+                        speakText ->
+                            "▶ Odsłuchaj odczyt"
 
-                            mediaPlayer?.isPlaying == true ||
-                                    defaultAlarmPlayer != null ->
-                                "⏹ Zatrzymaj odsłuch"
+                        mediaPlayer?.isPlaying == true ||
+                                defaultAlarmPlayer != null ->
+                            "⏹ Zatrzymaj odsłuch"
 
-                            selectedAudioUri != null ->
-                                "▶ Odsłuchaj plik audio"
+                        selectedAudioUri != null ->
+                            "▶ Odsłuchaj plik audio"
 
-                            else ->
-                                "▶ Odsłuchaj zwykły alarm"
-                        }
-                    )
-                }
+                        else ->
+                            "▶ Odsłuchaj zwykły alarm"
+                    }
+                )
             }
-
 
             if (selectedAudioName != null &&
                 selectedAudioUri != null &&
-                soundEnabled &&
                 !speakText
             ) {
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Wybrano: $selectedAudioName",
-                    style = MaterialTheme.typography.bodyMedium
+                    text = if (soundEnabled) {
+                        "Wybrano plik: $selectedAudioName"
+                    } else {
+                        "Wybrano plik: $selectedAudioName (nieaktywny przy wibracji)"
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 
-
-            
+            if (!soundEnabled) {
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = "Opcje dźwięku są nieaktywne przy ustawieniu „Tylko wibracja”.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
 
             Spacer(modifier = Modifier.height(24.dp))
+
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.extraLarge,
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f)
+                )
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Text("Podsumowanie", style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        reminderText.ifBlank { "Nie wpisano treści przypomnienia" },
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+                    Text(
+                        "Termin: ${selectedDate?.let { dateFormat.format(Date(it)) } ?: "nie wybrano"} • " +
+                            String.format(Locale.getDefault(), "%02d:%02d", selectedHour, selectedMinute),
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    Text(
+                        "Powtarzanie: " + when (repeatType) {
+                            "DAILY" -> "Codziennie"
+                            "WEEKLY" -> "Co tydzień"
+                            "MONTHLY" -> "Co miesiąc"
+                            else -> "Nie powtarzaj"
+                        },
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    Text(
+                        "Alarm: " + if (soundEnabled) "Dźwięk + wibracja" else "Tylko wibracja",
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                    Text(
+                        "Dźwięk: " + when {
+                            !soundEnabled -> "wyłączony"
+                            speakText -> "odczyt treści na głos"
+                            selectedAudioName != null -> selectedAudioName!!
+                            else -> "domyślny alarm telefonu"
+                        },
+                        style = MaterialTheme.typography.bodyMedium
+                    )
+                }
+            }
 
             Button(
                 onClick = { saveCurrentReminder() },
